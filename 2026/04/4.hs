@@ -1,9 +1,5 @@
-import Debug.Trace (traceShow)
 type Mapi = [(Char,Int)]
 type Bucks = [(Int, [Char])]
-
-getMap :: String -> Mapi
-getMap str = foldr (\(i, e) acc -> if e == '?' then acc else (e, i) : acc) [] $ zip [0..] str
 
 cross :: Int -> (Char, Int) -> Bucks -> Bucks
 cross n (c, i) [] = [(i `mod` n, [c])]
@@ -27,7 +23,7 @@ solve mapi n = if check mapi n
 main :: IO ()
 main = do
     content <- getContents
-    let pat = foldr (\ e acc -> e ++ acc) [] (lines content)
-    let mapi = getMap pat
+    let pat = concat (lines content)
+    let mapi = [(c, i) | (i, c) <- zip [0..] pat, c /= '?']
 
     print $ "Part 2 answer: " ++ (show $ solve mapi 1)
